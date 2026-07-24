@@ -5,12 +5,21 @@
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node index.js",
-    "test": "node --test"
+    "build": "esbuild src/main.jsx --bundle --minify --outfile=public/bundle.js",
+    "dev": "esbuild src/main.jsx --bundle --sourcemap --watch --outfile=public/bundle.js",
+    "start": "npm run build && node index.js",
+    "test": "npm run build && node --test"
   },
   "engines": {
     "node": ">=18"
   },
   "license": "MIT",
-  "private": true
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1"
+  }
 }
